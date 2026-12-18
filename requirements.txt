@@ -2,3 +2,6 @@
 # The network-side core runs on the Python standard library alone.
 python-evtx>=0.7.4
 impacket>=0.11.0
+# Pulled in by impacket, which sets no lower bound of its own.
+# Versions before 3.19.1 are affected by CVE-2023-52323.
+pycryptodomex>=3.19.1

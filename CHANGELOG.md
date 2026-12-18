@@ -23,6 +23,20 @@ network, and one network is not enough to call an interface settled.
 
 ## [Unreleased]
 
+## [0.2.6] - 2026-12-19: requirements.txt sets a lower bound for pycryptodomex
+
+Security maintenance only. No tool, configuration key or log format changes.
+
+### Fixed
+
+- **`requirements.txt` now sets `pycryptodomex>=3.19.1`.** `impacket` depends on
+  `pycryptodomex` but sets no lower bound of its own, so the file allowed
+  versions affected by CVE-2023-52323 (CVSS 7.1). A fresh `pip install` already
+  resolved to a fixed release, so new environments were not exposed. The bound
+  matters for environments that were built earlier and kept an older
+  `pycryptodomex`: `pip install -r requirements.txt` now upgrades it, and a
+  vulnerability scan of the file no longer reports it.
+
 ## [0.2.5] - 2026-08-29: The README says where each of its numbers comes from
 
 Documentation only, and a single pass over `README.md`: every claim in it was
@@ -568,7 +582,8 @@ become individually determinable, instead of collecting targets by gut feeling.
   generated from commit messages. Two gates come with it: the workflow fails if
   the section is missing or empty, and if the tag does not match `VERSION`.
 
-[Unreleased]: https://github.com/fidpa/lan-tomography/compare/v0.2.5...HEAD
+[Unreleased]: https://github.com/fidpa/lan-tomography/compare/v0.2.6...HEAD
+[0.2.6]: https://github.com/fidpa/lan-tomography/releases/tag/v0.2.6
 [0.2.5]: https://github.com/fidpa/lan-tomography/releases/tag/v0.2.5
 [0.2.4]: https://github.com/fidpa/lan-tomography/releases/tag/v0.2.4
 [0.2.3]: https://github.com/fidpa/lan-tomography/releases/tag/v0.2.3
